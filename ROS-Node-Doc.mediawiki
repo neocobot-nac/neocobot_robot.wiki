@@ -32,6 +32,600 @@
 
 == 节点说明 ==
 === move_to_angles ===
-
-
-
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_move_to_angles
+|-
+| 节点描述
+| colspan=3 align="center"| 关节运动
+|-
+| rowspan=12 align="center"| 参数描述
+| rowspan=2 align="center"| motor_ids
+| 说明
+| 机械臂关节ID
+|-
+| 类型
+| int32[]
+|-
+| rowspan=2 align="center"| angles
+| 说明
+| 关节ID对应的角度
+|-
+| 类型
+| float64[]
+|-
+| rowspan=2 align="center"| velocity
+| 说明
+| 关节运动速度
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| acceleration
+| 说明
+| 关节运动加速度
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| relative
+| 说明
+| 是否为增量形式（增量形式描述为目标角度等于当前角度与角度参数的和），设置为true代表角度为增量形式，flase反之。
+|-
+| 类型
+| bool
+|-
+| rowspan=2 align="center"| block
+| 说明
+| 阻塞直到机械臂运动完成，true表示阻塞，false反之。
+|-
+| 类型
+| bool
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== move_to_pose ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_move_to_pose
+|-
+| 节点描述
+| colspan=3 align="center"| 末端位姿运动
+|-
+| rowspan=10 align="center"| 参数描述
+| rowspan=2 align="center"| pose
+| 说明
+| 机械臂关节ID
+|-
+| 类型
+| EndPose(float32 x, float32 y, float32 z, float32 Rx, float32 Ry, float32 Rz)
+|-
+| rowspan=2 align="center"| velocity
+| 说明
+| 末端运动速度
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| acceleration
+| 说明
+| 末端运动加速度
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| relative
+| 说明
+| 是否为增量形式（增量形式描述为目标位姿等于当前位姿与位姿参数的和），设置为true代表角度为增量形式，flase反之。
+|-
+| 类型
+| bool
+|-
+| rowspan=2 align="center"| block
+| 说明
+| 阻塞直到机械臂运动完成，true表示阻塞，false反之。
+|-
+| 类型
+| bool
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== moveJ ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_moveJ
+|-
+| 节点描述
+| colspan=3 align="center"| 关节轨迹运动
+|-
+| rowspan=10 align="center"| 参数描述
+| rowspan=2 align="center"| points
+| 说明
+| 一系列末端位姿
+|-
+| 类型
+| EndPose[]
+|-
+| rowspan=2 align="center"| velocity
+| 说明
+| 末端运动速度
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| acceleration
+| 说明
+| 末端运动加速度
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| interval
+| 说明
+| 插补路径点间隔
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| close
+| 说明
+| 路径是否闭环，true表示路径闭环，false反之
+|-
+| 类型
+| bool
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== moveL ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_moveL
+|-
+| 节点描述
+| colspan=3 align="center"| 多边形轨迹运动
+|-
+| rowspan=12 align="center"| 参数描述
+| rowspan=2 align="center"| points
+| 说明
+| 一系列末端位姿
+|-
+| 类型
+| EndPose[]
+|-
+| rowspan=2 align="center"| radius
+| 说明
+| 交融半径
+|-
+| 类型
+| float64[]
+|-
+| rowspan=2 align="center"| velocity
+| 说明
+| 末端运动速度
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| acceleration
+| 说明
+| 末端运动加速度
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| interval
+| 说明
+| 插补路径点间隔
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| close
+| 说明
+| 路径是否闭环，true表示路径闭环，false反之
+|-
+| 类型
+| bool
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== moveP ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_moveP
+|-
+| 节点描述
+| colspan=3 align="center"| 末端曲线轨迹运动
+|-
+| rowspan=10 align="center"| 参数描述
+| rowspan=2 align="center"| points
+| 说明
+| 一系列末端位姿
+|-
+| 类型
+| EndPose[]
+|-
+| rowspan=2 align="center"| velocity
+| 说明
+| 末端运动速度
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| acceleration
+| 说明
+| 末端运动加速度
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| interval
+| 说明
+| 插补路径点间隔
+|-
+| 类型
+| float32
+|-
+| rowspan=2 align="center"| close
+| 说明
+| 路径是否闭环，true表示路径闭环，false反之
+|-
+| 类型
+| bool
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== release ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_release
+|-
+| 节点描述
+| colspan=3 align="center"| 松开关节
+|-
+| rowspan=2 align="center"| 参数描述
+| rowspan=2 align="center"| motor_ids
+| 说明
+| 需要松开的机械臂关节ID
+|-
+| 类型
+| int32[]
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== hold ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_hold
+|-
+| 节点描述
+| colspan=3 align="center"| 松开关节
+|-
+| rowspan=2 align="center"| 参数描述
+| rowspan=2 align="center"| motor_ids
+| 说明
+| 需要抱紧的机械臂关节ID
+|-
+| 类型
+| int32[]
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== stop ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_stop
+|-
+| 节点描述
+| colspan=3 align="center"| 停止机械臂运动并进入不可运动状态
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== recover ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_recover
+|-
+| 节点描述
+| colspan=3 align="center"| 恢复可运动状态
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== calibrate ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_calibrate
+|-
+| 节点描述
+| colspan=3 align="center"| 机械臂校准（需要校准流程）
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== reset ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_reset
+|-
+| 节点描述
+| colspan=3 align="center"| 机械臂复位
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== get_motor_ids ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_get_motor_ids
+|-
+| 节点描述
+| colspan=3 align="center"| 获取所有的机械臂关节信息
+|-
+| rowspan=4 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+| rowspan=2 align="center"| motor_ids
+| 说明
+| 机械臂关节ID
+|-
+| 类型
+| int32[]
+|-
+|}
+=== forward ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_forward
+|-
+| 节点描述
+| colspan=3 align="center"| 前向运动学解算
+|-
+| rowspan=2 align="center"| 参数描述
+| rowspan=2 align="center"| angles
+| 说明
+| 关节对应角度值
+|-
+| 类型
+| float64[]
+|-
+| rowspan=4 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+| rowspan=2 align="center"| pose
+| 说明
+| 对应的末端位姿
+|-
+| 类型
+| EndPose
+|-
+|}
+=== inverse ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_inverse
+|-
+| 节点描述
+| colspan=3 align="center"| 逆向运动学解算
+|-
+| rowspan=2 align="center"| 参数描述
+| rowspan=2 align="center"| pose
+| 说明
+| 末端位姿
+|-
+| 类型
+| EndPose
+|-
+| rowspan=4 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+| rowspan=2 align="center"| angles
+| 说明
+| 对应关节角度值
+|-
+| 类型
+| float64[]
+|-
+|}
+=== get_input ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_get_input
+|-
+| 节点描述
+| colspan=3 align="center"| 获得机械臂io输入
+|-
+| rowspan=2 align="center"| 参数描述
+| rowspan=2 align="center"| motor_ids
+| 说明
+| 机械臂关节ID
+|-
+| 类型
+| int32[]
+|-
+| rowspan=4 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+| rowspan=2 align="center"| signal
+| 说明
+| 机械臂关节io输入信号
+|-
+| 类型
+| int32[]
+|-
+|}
+=== set_output ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_set_output
+|-
+| 节点描述
+| colspan=3 align="center"| 获得机械臂io输入
+|-
+| rowspan=4 align="center"| 参数描述
+| rowspan=2 align="center"| motor_ids
+| 说明
+| 机械臂关节ID
+|-
+| 类型
+| int32[]
+|-
+| rowspan=2 align="center"| signal
+| 说明
+| 对应的关节io输出信号
+|-
+| 类型
+| int32[]
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
+=== set_EOAT_action ===
+{| border="1" cellpadding="5" cellspacing="0"
+|-
+| 节点名
+| colspan=3 align="center"| /neo_set_EOAT_action
+|-
+| 节点描述
+| colspan=3 align="center"| 获得机械臂io输入
+|-
+| rowspan=4 align="center"| 参数描述
+| rowspan=2 align="center"| name
+| 说明
+| 末端执行器名称
+|-
+| 类型
+| string
+|-
+| rowspan=2 align="center"| action
+| 说明
+| 末端执行器动作名称
+|-
+| 类型
+| string
+|-
+| rowspan=2 align="center"| 返回值
+| rowspan=2 align="center"| event
+| 说明
+| 运行事件
+|-
+| 类型
+| int32
+|-
+|}
