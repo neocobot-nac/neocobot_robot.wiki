@@ -213,8 +213,11 @@ NeoROS包中内置了一个实时监控机械臂参数的工具，可以启动rv
 目前已开放的节点列表为：
 
 **/neo_angles**
+
 **/neo_velocity**
+
 **/neo_current**
+
 **/neo_pose**
 
 除此之外，所有机械臂控制命令都通过服务（service）对外发布。
@@ -228,21 +231,38 @@ NeoROS包中内置了一个实时监控机械臂参数的工具，可以启动rv
 目前已开放的节点列表为：
 
 **/neo_move_to_angles**
+
 **/neo_move_to_pose**
+
 **/neo_moveJ**
+
 **/neo_moveL**
+
 **/neo_moveP**
+
 **/neo_release**
+
 **/neo_hold**
+
 **/neo_stop**
+
 **/neo_recover**
+
 **/neo_calibrate**
+
 **/neo_reset**
+
 **/neo_get_motor_ids**
+
 **/neo_forward**
+
 **/neo_invese**
+
 **/neo_get_input**
+
 **/neo_set_output**
+
 **/neo_set_EOAT_action**
+
 
 
