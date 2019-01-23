@@ -202,3 +202,47 @@ NeoROS包中内置了一个实时监控机械臂参数的工具，可以启动rv
 运行后则在rviz中出现与机械臂位姿相同的机械臂模型。
 
 ### 控制真实机械臂
+目前，机械臂的关节信息都通过话题（topic）对外发布。
+发布的内容包括机械臂关节的当前角度，速度，电流与末端位姿。
+可以通过如下的命令获取机械臂信息话题列表:
+
+`$ rostopic list`
+
+前缀为/neo_的服务节点即为可使用的节点。
+
+目前已开放的节点列表为：
+
+**/neo_angles**
+**/neo_velocity**
+**/neo_current**
+**/neo_pose**
+
+除此之外，所有机械臂控制命令都通过服务（service）对外发布。
+用户只需要订阅相应的服务，发送相应的参数即可控制机械臂进行各项操作。
+可以通过如下的命令获取机械臂控制服务列表:
+
+`$ rosservice list`
+
+前缀为/neo_的服务节点即为可使用的节点。
+
+目前已开放的节点列表为：
+
+**/neo_move_to_angles**
+**/neo_move_to_pose**
+**/neo_moveJ**
+**/neo_moveL**
+**/neo_moveP**
+**/neo_release**
+**/neo_hold**
+**/neo_stop**
+**/neo_recover**
+**/neo_calibrate**
+**/neo_reset**
+**/neo_get_motor_ids**
+**/neo_forward**
+**/neo_invese**
+**/neo_get_input**
+**/neo_set_output**
+**/neo_set_EOAT_action**
+
+
