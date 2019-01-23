@@ -50,6 +50,7 @@ NeoROS软件包主要分为八个ROS-package。以下进行简单介绍：
 `$ sudo apt-get update`
 
 **执行时有可能因为网络原因导致更新出现错误，可重新执行改命令，或者更换源。**
+
 安装ROS Desktop-full，其中包含rqt、rviz、机械臂通用库等，基本满足使用。安装python ROS下载插件。
 
 `$ sudo apt-get install ros-kinetic-desktop-full`
@@ -116,6 +117,7 @@ ROS工作空间是对用户创建的功能包和其他开发人员公开的功�
 `$ gedit ~/.bashrc`
 
 添加如下内容到文件最后面：
+
 **# Set ROS Kinetic**
 
 **source /opt/ros/kinetic/setup.bash**
