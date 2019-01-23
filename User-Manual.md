@@ -22,7 +22,8 @@ NeoROS软件包主要分为八个ROS-package。以下进行简单介绍：
 # 使用说明
 ## 环境准备
 ### 电脑系统准备
-目前使用的ROS版本为ROS Kinetic Kame，此版本只支持Wily (Ubuntu 15.10), Xenial (Ubuntu 16.04) and Jessie (Debian 8)。所以请务必先确认电脑已安装了Ubuntu16.04 LTS(32bit/64bit)。
+目前使用的ROS版本为ROS Kinetic Kame，此版本只支持Wily (Ubuntu 15.10), Xenial (Ubuntu 16.04) and Jessie (Debian 8)。
+所以请务必先确认电脑已安装了Ubuntu16.04 LTS(32bit/64bit)。
 
 ### 确认Ubuntu软件仓库
 在系统设置（System Settings）-> 软件&更新（Software&Updates）中，勾选universe、restricted、multiverse这三种安装模式。
@@ -51,7 +52,8 @@ NeoROS软件包主要分为八个ROS-package。以下进行简单介绍：
 
 **执行时有可能因为网络原因导致更新出现错误，可重新执行改命令，或者更换源。**
 
-安装ROS Desktop-full，其中包含rqt、rviz、机械臂通用库等，基本满足使用。安装python ROS下载插件。
+安装ROS Desktop-full，其中包含rqt、rviz、机械臂通用库等，基本满足使用。
+安装python ROS下载插件。
 
 `$ sudo apt-get install ros-kinetic-desktop-full`
 
@@ -73,7 +75,8 @@ NeoROS软件包主要分为八个ROS-package。以下进行简单介绍：
 
 ## 下载并安装NeoROS软件包
 ### 下载软件包
-此软件包上传于Github上，可方便的从Github上下载最新的软件包。请确保电脑已经按照之前的步骤配置好了ROS的运行环境。
+此软件包上传于Github上，可方便的从Github上下载最新的软件包。
+请确保电脑已经按照之前的步骤配置好了ROS的运行环境。
 此下载此软件包需要用到git工具，安装命令如下：
 
 `$ sudo apt-get install git`
@@ -83,7 +86,8 @@ NeoROS软件包主要分为八个ROS-package。以下进行简单介绍：
 `$ git clone https://github.com/neocobot-nac/NeoROS.git`
 
 ### 创建ROS工作空间
-ROS工作空间是对用户创建的功能包和其他开发人员公开的功能包进行存储和构建的空间。用户在该目录中执行与ROS有关的大部分操作。
+ROS工作空间是对用户创建的功能包和其他开发人员公开的功能包进行存储和构建的空间。
+用户在该目录中执行与ROS有关的大部分操作。
 1. 运行如下命令创建ROS工作空间：
 
 `$ mkdir -p ~/catkin_ws/src`
@@ -166,7 +170,10 @@ rviz中内置了MoveIt!的轨迹规划界面。所以使用rviz进行轨迹规�
 
 `$ roslaunch omni_6_moveit_config moveit_rviz.launch config:=true`
 
-用户可以直接拖动末端的方位球进行机械臂的末端移动操作，拖动机械臂末端移动到某一位置，此时机械臂的位姿会发生改变。回到Gazebo中发现，仿真模型并没有任何的改变。原因是用户只在rviz中进行了末端点的预设，并没有规划机械臂的运动。此时切换到Planning标签下，点击Plan and Excute，后机械臂进行自动的轨迹规划。
+用户可以直接拖动末端的方位球进行机械臂的末端移动操作，拖动机械臂末端移动到某一位置，此时机械臂的位姿会发生改变。
+回到Gazebo中发现，仿真模型并没有任何的改变。
+原因是用户只在rviz中进行了末端点的预设，并没有规划机械臂的运动。
+此时切换到Planning标签下，点击Plan and Excute，后机械臂进行自动的轨迹规划。
 Gazebo中的机械臂按照规划路径进行运动。
 如此就完成了机械臂在Gazebo中，结合MoveIt!进行仿真。
 
@@ -185,6 +192,7 @@ robot_name参数表示所连接的机械臂名称。
 debug参数表示是否连接真实的机械臂，如果debug等于true，那将会连接上一个虚拟的机械臂，供测试时使用。
 
 此时无法在ROS上进行机械臂的可视化操作。
+
 2. 启动rviz
 NeoROS包中内置了一个实时监控机械臂参数的工具，可以启动rviz并订阅工具发布的相应节点，就可以监控机械臂的位姿。
 运行如下命令启动rviz：
