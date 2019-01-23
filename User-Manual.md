@@ -264,5 +264,5 @@ NeoROS包中内置了一个实时监控机械臂参数的工具，可以启动rv
 
 **/neo_set_EOAT_action**
 
-详细信息请看
+详细节点信息请看 [ROS Node Doc](https://github.com/neocobot-nac/NeoROS/wiki/ROS-Node-Doc)
 
