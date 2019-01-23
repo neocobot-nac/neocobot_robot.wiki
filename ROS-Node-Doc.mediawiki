@@ -603,7 +603,7 @@
 | colspan=3 align="center"| /neo_set_EOAT_action
 |-
 | 节点描述
-| colspan=3 align="center"| 获得机械臂io输入
+| colspan=3 align="center"| 设置末端执行器操作
 |-
 | rowspan=4 align="center"| 参数描述
 | rowspan=2 align="center"| name
