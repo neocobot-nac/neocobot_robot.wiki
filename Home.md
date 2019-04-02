@@ -4,6 +4,8 @@
 
 # Getting Started
 
-- [User Manual](https://github.com/neocobot-nac/NeoROS/wiki/User-Manual)
+* [User Manual](https://github.com/neocobot-nac/NeoROS/wiki/User-Manual)
 
-- [ROS Node Doc](https://github.com/neocobot-nac/NeoROS/wiki/ROS-Node-Doc)
+# API Reference
+
+* [ROS Node Doc](https://github.com/neocobot-nac/NeoROS/wiki/ROS-Node-Doc)
