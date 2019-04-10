@@ -73,6 +73,20 @@ NeoROS软件包主要分为八个ROS-package。以下进行简单介绍：
 
 如此，ROS就安装成功了。
 
+### 安装ROS功能包
+
+安装gazebo相关功能包
+
+`$ sudo apt-get install ros-kinetic-gazebo-ros-pkgs ros-kinetic-gazebo-ros-control`
+
+安装ROS控制器功能包
+
+`$ sudo apt-get install ros-kinetic-ros-control ros-kinetic-ros-controllers`
+
+安装Moveit!功能包
+
+`$ sudo apt-get install ros-kinetic-moveit`
+
 ## 下载并安装NeoROS软件包
 ### 下载软件包
 此软件包上传于Github上，可方便的从Github上下载最新的软件包。
