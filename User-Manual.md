@@ -87,18 +87,7 @@ NeoROS软件包主要分为八个ROS-package。以下进行简单介绍：
 
 `$ sudo apt-get install ros-kinetic-moveit`
 
-## 下载并安装NeoROS软件包
-### 下载软件包
-此软件包上传于Github上，可方便的从Github上下载最新的软件包。
-请确保电脑已经按照之前的步骤配置好了ROS的运行环境。
-此下载此软件包需要用到git工具，安装命令如下：
-
-`$ sudo apt-get install git`
-
-安装好工具之后，选择安装目录，并运行如下命令即可从Github上下载软件包：
-
-`$ git clone https://github.com/neocobot-nac/NeoROS.git`
-
+## 下载并安装Neocobot-ROS软件包
 ### 创建ROS工作空间
 ROS工作空间是对用户创建的功能包和其他开发人员公开的功能包进行存储和构建的空间。
 用户在该目录中执行与ROS有关的大部分操作。
@@ -114,15 +103,20 @@ ROS工作空间是对用户创建的功能包和其他开发人员公开的功�
 
 如此ROS工作空间就创建完成了。
 
-### 安装NeoROS软件包
-安装NeoROS软件包，只需要把从Github上下载的neocobot放到工作空间中的src目录下，使用编译工具catkin_make编译即可。
-步骤如下：
+### 下载安装软件包
+此软件包上传于Github上，可方便的从Github上下载最新的软件包。
+请确保电脑已经按照之前的步骤配置好了ROS的运行环境。
+此下载此软件包需要用到git工具，安装命令如下：
 
-`$ cd ${NeoROS安装目录}`
+`$ sudo apt-get install git`
 
-`$ cp –r neocobot ~/catkin_ws/src`
+安装好工具之后，选择安装目录，并运行如下命令即可从Github上下载软件包，并进行编译：
 
-`$ cd ~/catkin_ws`
+`$ cd ~/catkin_ws/src/`
+
+`$ git clone https://github.com/neocobot-nac/neocobot_robot.git`
+
+`$ cd ~/catkin_ws/`
 
 `$ catkin_make`
 
