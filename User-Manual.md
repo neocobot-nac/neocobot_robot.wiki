@@ -17,7 +17,7 @@ NeoROS软件包主要分为八个ROS-package。以下进行简单介绍：
 1. 维护状态：在开发
 2. 维护者：shaojie@neocobot.com
 3. 测试工作环境：Ubuntu Kinetic 16.04 LTS(32bit/64bit)
-4. 软件源：https://github.com/neocobot-nac/NeoROS.git
+4. 软件源：https://github.com/neocobot-nac/neocobot_robot.git
 
 # 使用说明
 ## 环境准备
