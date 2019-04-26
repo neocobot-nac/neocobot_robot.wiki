@@ -87,6 +87,10 @@ NeoROS软件包主要分为八个ROS-package。以下进行简单介绍：
 
 `$ sudo apt-get install ros-kinetic-moveit`
 
+安装ROS-Industrial功能包
+
+`$ sudo apt-get install ros-kinetic-industrial-core`
+
 ## 下载并安装Neocobot-ROS软件包
 ### 创建ROS工作空间
 ROS工作空间是对用户创建的功能包和其他开发人员公开的功能包进行存储和构建的空间。
