@@ -156,9 +156,13 @@ ROS工作空间是对用户创建的功能包和其他开发人员公开的功�
 ## NeoROS软件包的使用
 
 **注：该软件包为通用软件包，内部包含了机械臂本体以及适配的末端工具和传感器，所以启动功能时需注意相关参数**
+
 **robot_name表示机械臂名称**
+
 **ee_name表示机械臂末端工具**
+
 **sensor_name表示机械臂传感器名称**
+
 **无参数输入表示不加载**
 
 ### 在rviz中预览机械臂模型
@@ -166,6 +170,7 @@ ROS工作空间是对用户创建的功能包和其他开发人员公开的功�
 运行如下命令启动：
 
 `$ roslaunch neo_description view_rviz.launch robot_name:=XXXXXX ee_name:=XXXXXX sensor_name:=XXXXXX`
+
 **注：可根据robot_name、ee_name、sensor_name三个参数自动加载已支持的模型。**
 
 拖动joint_state_publisher窗口中的滑动条，可以控制模型。
@@ -175,25 +180,36 @@ ROS工作空间是对用户创建的功能包和其他开发人员公开的功�
 运行命令：
 
 `$ roslaunch neo_gazebo gazebo.launch robot_name:=XXXXXX ee_name:=XXXXXX sensor_name:=XXXXXX`
+
 **注：可根据robot_name、ee_name、sensor_name三个参数自动加载已支持的模型。**
 
 _Gazebo具有物理仿真功能，在左侧的工具栏中可以设置机械臂的惯性重力等等，也会根据机械臂模型描述文件中的质量、转动惯量等参数进行仿真。机械臂的模型描述文件位于neo_description中。_
 
 2. 配置MoveIt!节点，与仿真模型控制器建立连接，允许运动规划
 所有的MoveIt!相关配置都存放在neo_moveit_config包中，只需要启动相应的文件即可建立连接。
+
 运行命令：
 
 `$ roslaunch neo_moveit_config moveit_planning_execution.launch robot_name:=XXXXXX ee_name:=XXXXXX sensor_name:=XXXXXX sim:=true`
+
 **注：此时输入的robot_name、ee_name、sensor_name三个参数需要和Gazebo中加载的模型匹配。**
 
 命令其中的sim参数代表了是否开启仿真，与Gazebo进行连接。
+
 MoveIt!仿真中使用的轨迹规划算法和解算，利用了MoveIt!中的开源算法。
+
 启动完毕后，可以在启动的rviz界面中使用MoveIt!的相关功能进行仿真。
+
 用户可以直接拖动末端的方位球进行机械臂的末端移动操作，拖动机械臂末端移动到某一位置，此时机械臂的位姿会发生改变。
+
 回到Gazebo中发现，仿真模型并没有任何的改变。
+
 原因是用户只在rviz中进行了末端点的预设，并没有规划机械臂的运动。
+
 此时切换到Planning标签下，点击Plan and Excute，后机械臂进行自动的轨迹规划。
+
 Gazebo中的机械臂按照规划路径进行运动。
+
 如此就完成了机械臂在Gazebo中，结合MoveIt!进行仿真。
 
 ### 连接真实机械臂
@@ -203,12 +219,19 @@ Gazebo中的机械臂按照规划路径进行运动。
 运行如下命令建立通讯连接：
 
 `$ roslaunch neo_bringup XXXXXX_bringup.launch`
+
 **robot_ip 表示机械臂ip**
+
 **robot_port 表示机械臂端口号**
+
 **robot_serial 表示机械臂序列号**
+
 **robot_timeout 表示机械臂连接超时时间**
+
 **robot_transport 表示机械臂连接方式，支持局域网socket和4G/5G通讯（需搭配模块）**
+
 **robot_name 表示机械臂名称**
+
 **robot_mode 表示机械臂启动模式，支持仿真启动和真实启动**
 
 可通过rostopic list查看启动之后的ROS节点情况。
@@ -217,6 +240,7 @@ Gazebo中的机械臂按照规划路径进行运动。
 ### 控制真实机械臂
 根据机械臂与其末端工具和传感器的连接情况启动MoveIt!
 `$ roslaunch neo_moveit_config moveit_planning_execution.launch robot_name:=XXXXXX ee_name:=XXXXXX sensor_name:=XXXXXX`
+
 **注：此时输入的robot_name、ee_name、sensor_name三个参数需要和真实的硬件连接情况相同。**
 
 启动后可通过MoveIt!相关操作控制机械臂运动。
