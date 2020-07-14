@@ -3,20 +3,21 @@
 NeoROS软件包包含了机械臂在ROS上的模型描述、控制驱动以及MoveIt!的功能使用。
 
 ### 软件包组成说明
-NeoROS软件包主要分为八个ROS-package。以下进行简单介绍：
-1. neo_bringup：包含了机械臂在ROS下的功能启动文件，内部集成了一个实时监控机械臂关节坐标、速度、电流参数的工具。
-2. neo_description：包含了机械臂的可视化模型及其描述文件。可将模型加载到ROS可视化工具rviz中。
+NeoROS软件包主要分为9部分。以下进行简单介绍：
+1. neo_bringup：包含了真实的机械臂在ROS下的启动文件。
+2. neo_description：包含了机械臂的可视化模型及其描述文件。
 3. neo_driver：机械臂在ROS下的控制驱动接口。
-4. neo_gazebo：包含机械臂在ROS下的物理仿真描述。这个包利用了ROS的开源工具Gazebo。
+4. neo_gazebo：包含机械臂在ROS下的物理仿真描述和Gazebo环境的启动文件。
 5. neo_kinematics：包含机械臂的运动学解算。目前解算工具由底层代码提供，所以内容为空。
 6. neo_msgs：包含了机械臂在ROS下的自定义消息。
-7. neo_robot：包含了NeoROS包描述，无实际功能。
-8. omni_6_moveit_config：包含了机械臂在ROS下进行MoveIt!轨迹规划仿真的配置。
+7. neocobot_robot：包含了NeoROS包描述，无实际功能。
+8. neo_moveit_config：包含了机械臂在ROS下进行MoveIt!轨迹规划仿真的配置。
+9. dependencies: 包含插件源码以及部分编译依赖源码。
 
 ### 软件包维护状态说明
 1. 维护状态：在开发
 2. 维护者：shaojie@neocobot.com
-3. 测试工作环境：Ubuntu Kinetic 16.04 LTS(32bit/64bit)
+3. 测试工作环境：Ubuntu Kinetic 16.04 LTS(64bit)
 4. 软件源：https://github.com/neocobot-nac/neocobot_robot.git
 
 # 使用说明
@@ -91,6 +92,10 @@ NeoROS软件包主要分为八个ROS-package。以下进行简单介绍：
 
 `$ sudo apt-get install ros-kinetic-industrial-core`
 
+安装rviz工具包
+
+`$ sudo apt-get install ros-kinetic-rviz-visual-tools`
+
 ## 下载并安装Neocobot-ROS软件包
 ### 创建ROS工作空间
 ROS工作空间是对用户创建的功能包和其他开发人员公开的功能包进行存储和构建的空间。
@@ -149,39 +154,41 @@ ROS工作空间是对用户创建的功能包和其他开发人员公开的功�
 **注：以上所使用的工作空间名catkin_ws皆可用户自定义**
 
 ## NeoROS软件包的使用
-### 在rviz中启动机械臂
-在rviz中启动机械臂，此时机械臂未连接上机械臂，可以进行模型的可视化操作，该功能自带一个角度控制界面，可进行快速动作预览。
+
+**注：该软件包为通用软件包，内部包含了机械臂本体以及适配的末端工具和传感器，所以启动功能时需注意相关参数**
+**robot_name表示机械臂名称**
+**ee_name表示机械臂末端工具**
+**sensor_name表示机械臂传感器名称**
+**无参数输入表示不加载**
+
+### 在rviz中预览机械臂模型
+在rviz中启动机械臂可以进行模型的可视化操作，该功能自带一个角度控制界面，可进行快速动作预览。
 运行如下命令启动：
 
-`$ roslaunch neo_description omni_6_rviz_upload.launch`
+`$ roslaunch neo_description view_rviz.launch robot_name:=XXXXXX ee_name:=XXXXXX sensor_name:=XXXXXX`
+**注：可根据robot_name、ee_name、sensor_name三个参数自动加载已支持的模型。**
 
-拖动joint_state_publisher窗口中的滑动条，可以控制机械臂转动。
+拖动joint_state_publisher窗口中的滑动条，可以控制模型。
 
 ### 在Gazebo中利用MoveIt!进行机械臂仿真
 1. 首先，先将模型加载到Gazebo物理仿真引擎中。
 运行命令：
 
-`$ roslaunch neo_gazebo omni_6.launch`
+`$ roslaunch neo_gazebo gazebo.launch robot_name:=XXXXXX ee_name:=XXXXXX sensor_name:=XXXXXX`
+**注：可根据robot_name、ee_name、sensor_name三个参数自动加载已支持的模型。**
 
 _Gazebo具有物理仿真功能，在左侧的工具栏中可以设置机械臂的惯性重力等等，也会根据机械臂模型描述文件中的质量、转动惯量等参数进行仿真。机械臂的模型描述文件位于neo_description中。_
 
 2. 配置MoveIt!节点，与仿真模型控制器建立连接，允许运动规划
-所有的MoveIt!相关配置都存放在omni_6_moveit_config包中，只需要启动相应的文件即可建立连接。
+所有的MoveIt!相关配置都存放在neo_moveit_config包中，只需要启动相应的文件即可建立连接。
 运行命令：
 
-`$ roslaunch omni_6_moveit_config omni_6_robot_moveit_planning_execution.launch sim:=true`
+`$ roslaunch neo_moveit_config moveit_planning_execution.launch robot_name:=XXXXXX ee_name:=XXXXXX sensor_name:=XXXXXX sim:=true`
+**注：此时输入的robot_name、ee_name、sensor_name三个参数需要和Gazebo中加载的模型匹配。**
 
 命令其中的sim参数代表了是否开启仿真，与Gazebo进行连接。
 MoveIt!仿真中使用的轨迹规划算法和解算，利用了MoveIt!中的开源算法。
-建立完连接之后，并没有办法使机械臂动起来，因为轨迹规划节点没有消息命令，算法无法执行，也无法引导Gazebo中的模型进行动作
-
-3. 启动rviz进行轨迹规划仿真
-
-rviz中内置了MoveIt!的轨迹规划界面。所以使用rviz进行轨迹规划设定。
-运行如下命令启动rviz： 
-
-`$ roslaunch omni_6_moveit_config moveit_rviz.launch config:=true`
-
+启动完毕后，可以在启动的rviz界面中使用MoveIt!的相关功能进行仿真。
 用户可以直接拖动末端的方位球进行机械臂的末端移动操作，拖动机械臂末端移动到某一位置，此时机械臂的位姿会发生改变。
 回到Gazebo中发现，仿真模型并没有任何的改变。
 原因是用户只在rviz中进行了末端点的预设，并没有规划机械臂的运动。
@@ -190,91 +197,29 @@ Gazebo中的机械臂按照规划路径进行运动。
 如此就完成了机械臂在Gazebo中，结合MoveIt!进行仿真。
 
 ### 连接真实机械臂
-机械臂与用户电脑通过Ethernet进行连接，内部核心通讯方式为TCP/IP，想要控制机械臂，就必须和机械臂处于同一局域网下，并在局域网中确定机械臂的IP。
+与机械臂通讯方式为TCP/IP，想要控制机械臂，就必须和机械臂处于同一局域网下，并在局域网中确定机械臂的IP。
 
 1. 建立连接
 运行如下命令建立通讯连接：
 
-`$ roslaunch neo_bringup omni_6_bringup.launch robot_ip:=XXX.XXX.XXX port:=8301 robot_name:=NX63P1 debug:=false`
+`$ roslaunch neo_bringup XXXXXX_bringup.launch`
+**robot_ip 表示机械臂ip**
+**robot_port 表示机械臂端口号**
+**robot_serial 表示机械臂序列号**
+**robot_timeout 表示机械臂连接超时时间**
+**robot_transport 表示机械臂连接方式，支持局域网socket和4G/5G通讯（需搭配模块）**
+**robot_name 表示机械臂名称**
+**robot_mode 表示机械臂启动模式，支持仿真启动和真实启动**
 
-其中:
-robot_ip参数表示此时机械臂的ip。
-port参数表示此时机械臂的端口。
-robot_name参数表示所连接的机械臂名称。
-debug参数表示是否连接真实的机械臂，如果debug等于true，那将会连接上一个虚拟的机械臂，供测试时使用。
-
-此时无法在ROS上进行机械臂的可视化操作。
-
-2. 启动rviz
-NeoROS包中内置了一个实时监控机械臂参数的工具，可以启动rviz并订阅工具发布的相应节点，就可以监控机械臂的位姿。
-运行如下命令启动rviz：
-
-`$ roslaunch neo_bringup omni_6_rviz_display.launch`
-
-运行后则在rviz中出现与机械臂位姿相同的机械臂模型。
+可通过rostopic list查看启动之后的ROS节点情况。
+驱动启动后可通过相关服务节点控制机械臂。
 
 ### 控制真实机械臂
-目前，机械臂的关节信息都通过话题（topic）对外发布。
-发布的内容包括机械臂关节的当前角度，速度，电流与末端位姿。
-可以通过如下的命令获取机械臂信息话题列表:
+根据机械臂与其末端工具和传感器的连接情况启动MoveIt!
+`$ roslaunch neo_moveit_config moveit_planning_execution.launch robot_name:=XXXXXX ee_name:=XXXXXX sensor_name:=XXXXXX`
+**注：此时输入的robot_name、ee_name、sensor_name三个参数需要和真实的硬件连接情况相同。**
 
-`$ rostopic list`
+启动后可通过MoveIt!相关操作控制机械臂运动。
 
-前缀为/neo_的服务节点即为可使用的节点。
 
-目前已开放的节点列表为：
-
-**/neo_angles**
-
-**/neo_velocity**
-
-**/neo_current**
-
-**/neo_pose**
-
-除此之外，所有机械臂控制命令都通过服务（service）对外发布。
-用户只需要订阅相应的服务，发送相应的参数即可控制机械臂进行各项操作。
-可以通过如下的命令获取机械臂控制服务列表:
-
-`$ rosservice list`
-
-前缀为/neo_的服务节点即为可使用的节点。
-
-目前已开放的节点列表为：
-
-**/neo_move_to_angles**
-
-**/neo_move_to_pose**
-
-**/neo_moveJ**
-
-**/neo_moveL**
-
-**/neo_moveP**
-
-**/neo_release**
-
-**/neo_hold**
-
-**/neo_stop**
-
-**/neo_recover**
-
-**/neo_calibrate**
-
-**/neo_reset**
-
-**/neo_get_motor_ids**
-
-**/neo_forward**
-
-**/neo_invese**
-
-**/neo_get_input**
-
-**/neo_set_output**
-
-**/neo_set_EOAT_action**
-
-详细节点信息请看 [ROS Node Doc](https://github.com/neocobot-nac/NeoROS/wiki/ROS-Node-Doc)
 
